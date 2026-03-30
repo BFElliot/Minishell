@@ -6,7 +6,7 @@
 /*   By: dminh <dminh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/05 18:09:13 by dminh             #+#    #+#             */
-/*   Updated: 2026/03/20 12:28:26 by dminh            ###   ########.fr       */
+/*   Updated: 2026/03/30 13:38:05 by dminh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,8 @@ int	ft_exit(t_args *args, t_token *token, int exit_code)
 	i = 0;
 	while (args->envp[i])
 		i++;
-	ft_free_envp(args->envp, i);
+	if (args->envp)
+		ft_free_envp(args->envp, i);
 	ft_token_clear(&token);
 	rl_clear_history();
 	exit(exit_code);

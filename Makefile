@@ -74,7 +74,7 @@ CREATE_OBJ_DIR := mkdir -p $(OBJ_DIR)
 
 CREATE_BIN_DIR := mkdir -p $(BIN_DIR)
 
-all: $(LIBFT) $(BIN_DIR)$(NAME)
+all: $(BIN_DIR)$(NAME)
 
 $(OBJ_DIR)%.o: %.c $(HEADER) | $(OBJ_DIR)
 	@echo "[COMPILING] $@"
@@ -91,12 +91,29 @@ $(BIN_DIR):
 	@echo "[CREATING OBJECT DIRECTORY]"
 	@$(CREATE_BIN_DIR)
 
-$(BIN_DIR)$(NAME): $(OBJ) $(LIBFT) | $(BIN_DIR)
+$(BIN_DIR)$(NAME): $(OBJ) $(LIBFT) | $(BIN_DIR) readline.supp
 	@echo "[COMPILING] $@ binary"
 	@$(CC) $(CFLAGS) $(OBJ) -o $(BIN_DIR)$(NAME) -L$(LIBFT_DIR) -lft -lreadline
 	@echo "-------------------------------------------------"
 	@echo "|	 Finished compiling $(NAME) ✅ 		|"
 	@echo "-------------------------------------------------"
+
+readline.supp: Makefile
+	@echo "[CREATING READLINE SUPPRESSION FILE]"
+	@echo "{" > readline.supp
+	@echo "    readline_internal_allocs" >> readline.supp
+	@echo "    Memcheck:Leak" >> readline.supp
+	@echo "    match-leak-kinds: reachable" >> readline.supp
+	@echo "    ..." >> readline.supp
+	@echo "    fun:readline*" >> readline.supp
+	@echo "}" >> readline.supp
+	@echo "{" >> readline.supp
+	@echo "    history_internal_allocs" >> readline.supp
+	@echo "    Memcheck:Leak" >> readline.supp
+	@echo "    match-leak-kinds: reachable" >> readline.supp
+	@echo "    ..." >> readline.supp
+	@echo "    fun:add_history*" >> readline.supp
+	@echo "}" >> readline.supp
 
 debug: $(LIBFT) | $(BIN_DIR)
 	@echo "[COMPILING DEBUG] $^"
@@ -113,7 +130,7 @@ clean:
 fclean:
 	@$(MAKE) -C ./ clean
 	@printf "[Deleting] %s\n", $(NAME)
-	@rm -rf $(BIN_DIR)
+	@rm -rf $(BIN_DIR) readline.supp
 	@$(MAKE) -C $(LIBFT_DIR) fclean
 	@echo "-------------------------------------------------"
 	@echo "|	   Removed $(NAME) binary ✅	 	|"

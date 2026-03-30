@@ -88,14 +88,14 @@ $(OBJ_DIR):
 	@$(CREATE_OBJ_DIR)
 
 $(BIN_DIR): 
-	@echo "[CREATING OBJECT DIRECTORY]"
+	@echo "[CREATING BINARY DIRECTORY]"
 	@$(CREATE_BIN_DIR)
 
 $(BIN_DIR)$(NAME): $(OBJ) $(LIBFT) | $(BIN_DIR) readline.supp
 	@echo "[COMPILING] $@ binary"
 	@$(CC) $(CFLAGS) $(OBJ) -o $(BIN_DIR)$(NAME) -L$(LIBFT_DIR) -lft -lreadline
 	@echo "-------------------------------------------------"
-	@echo "|	 Finished compiling $(NAME) ✅ 		|"
+	@echo "|	 Finished compiling $(NAME) ✅ 	|"
 	@echo "-------------------------------------------------"
 
 readline.supp: Makefile
@@ -133,7 +133,7 @@ fclean:
 	@rm -rf $(BIN_DIR) readline.supp
 	@$(MAKE) -C $(LIBFT_DIR) fclean
 	@echo "-------------------------------------------------"
-	@echo "|	   Removed $(NAME) binary ✅	 	|"
+	@echo "|	   Removed $(NAME) binary ✅		|"
 	@echo "-------------------------------------------------"
 
 re:
